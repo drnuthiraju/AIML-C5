@@ -1,0 +1,247 @@
+[
+  {
+    "task_id": "TASK-HR-001",
+    "department": "Human Resources",
+    "task_description": "Verify employee employment status and retrieve active profile information for employee EMP-001 (Alice Chen).",
+    "input_parameters": {
+      "employee_id": "EMP-001"
+    },
+    "expected_output": {
+      "employee_id": "EMP-001",
+      "full_name": "Alice Chen",
+      "department": "Engineering",
+      "role": "Senior Software Engineer",
+      "status": "Active"
+    },
+    "expected_outcome": "Employee record is successfully retrieved with status confirmed as Active and department matched as Engineering.",
+    "verification_criteria": {
+      "table": "employees",
+      "match_fields": {
+        "employee_id": "EMP-001",
+        "status": "Active",
+        "department": "Engineering"
+      }
+    },
+    "difficulty_level": "Easy"
+  },
+  {
+    "task_id": "TASK-HR-002",
+    "department": "Human Resources",
+    "task_description": "Calculate remaining paid time off (PTO) and annual leave balance for employee EMP-002 (Bob Smith).",
+    "input_parameters": {
+      "employee_id": "EMP-002"
+    },
+    "expected_output": {
+      "employee_id": "EMP-002",
+      "total_allocated": 24,
+      "leaves_approved": 6,
+      "leaves_remaining": 18
+    },
+    "expected_outcome": "Leave balance accurately calculated by subtracting approved leave days from total annual quota.",
+    "verification_criteria": {
+      "table": "leave_records",
+      "calculation": "total_allocated - sum(approved_days)",
+      "expected_value": 18
+    },
+    "difficulty_level": "Medium"
+  },
+  {
+    "task_id": "TASK-FIN-001",
+    "department": "Finance",
+    "task_description": "Compute net monthly take-home salary and statutory deductions for employee EMP-001 for current pay period.",
+    "input_parameters": {
+      "employee_id": "EMP-001",
+      "month": "October",
+      "year": 2026
+    },
+    "expected_output": {
+      "employee_id": "EMP-001",
+      "base_salary": 95000,
+      "gross_salary": 115000,
+      "total_deductions": 23000,
+      "net_pay": 92000
+    },
+    "expected_outcome": "Accurate payroll slip generated reflecting correct tax bracket (TDS) and Provident Fund deductions.",
+    "verification_criteria": {
+      "table": "payroll",
+      "match_fields": {
+        "employee_id": "EMP-001",
+        "net_pay": 92000
+      }
+    },
+    "difficulty_level": "Medium"
+  },
+  {
+    "task_id": "TASK-FIN-002",
+    "department": "Finance",
+    "task_description": "Audit and validate business travel reimbursement claim REIMB-101 against enterprise travel allowance policy.",
+    "input_parameters": {
+      "claim_id": "REIMB-101",
+      "policy_max_per_diem": 250,
+      "claimed_amount": 220
+    },
+    "expected_output": {
+      "claim_id": "REIMB-101",
+      "status": "Approved",
+      "compliance_check": "Within Policy"
+    },
+    "expected_outcome": "Reimbursement claim marked as Approved since claimed amount is less than policy cap.",
+    "verification_criteria": {
+      "table": "reimbursements",
+      "match_fields": {
+        "claim_id": "REIMB-101",
+        "status": "Approved"
+      }
+    },
+    "difficulty_level": "Easy"
+  },
+  {
+    "task_id": "TASK-ENG-001",
+    "department": "Software Engineering",
+    "task_description": "Analyze production crash log stack trace to classify defect severity and assign to the responsible service owner.",
+    "input_parameters": {
+      "error_code": "ERR_DB_DEADLOCK_503",
+      "service": "order-gateway",
+      "impacted_users_percent": 14.5
+    },
+    "expected_output": {
+      "severity": "Sev-1 Critical",
+      "assigned_team": "Database Infrastructure",
+      "mitigation_runbook": "RUNBOOK-DB-FAILOVER"
+    },
+    "expected_outcome": "Critical outage correctly classified as Sev-1 due to user impact > 10% and routed to infra team.",
+    "verification_criteria": {
+      "rule": "impact > 10% -> Sev-1",
+      "expected_severity": "Sev-1 Critical"
+    },
+    "difficulty_level": "Medium"
+  },
+  {
+    "task_id": "TASK-MAIL-001",
+    "department": "Email Communication",
+    "task_description": "Draft formal executive project budget approval request email to Chief Technology Officer (CTO).",
+    "input_parameters": {
+      "recipient": "cto@enterprise.com",
+      "project_name": "AI Workflow Automation",
+      "requested_budget": "$45,000",
+      "payback_period": "6 months"
+    },
+    "expected_output": {
+      "subject": "Executive Approval Request: AI Workflow Automation Budget Allocation",
+      "recipient": "cto@enterprise.com",
+      "status": "Draft Saved",
+      "body_contains": [
+        "$45,000",
+        "6 months",
+        "ROI",
+        "Next Steps"
+      ]
+    },
+    "expected_outcome": "Professional email draft created in system with mandatory financial metrics and call-to-action.",
+    "verification_criteria": {
+      "table": "email_drafts",
+      "match_fields": {
+        "recipient": "cto@enterprise.com",
+        "status": "Draft"
+      }
+    },
+    "difficulty_level": "Easy"
+  },
+  {
+    "task_id": "TASK-DATA-001",
+    "department": "Data Analytics",
+    "task_description": "Aggregate quarterly sales revenue across all 4 operating regions to determine highest performing territory.",
+    "input_parameters": {
+      "fiscal_quarter": "Q3-2026",
+      "metric": "Gross Revenue"
+    },
+    "expected_output": {
+      "top_region": "North America",
+      "top_region_revenue": 1420000,
+      "total_global_revenue": 3850000,
+      "top_region_percentage": 36.88
+    },
+    "expected_outcome": "SQL aggregation query groups regional revenue, calculates global sum, and identifies top performing region.",
+    "verification_criteria": {
+      "query_type": "GROUP BY region",
+      "expected_top_region": "North America",
+      "expected_percentage_range": [
+        36.0,
+        37.5
+      ]
+    },
+    "difficulty_level": "Medium"
+  },
+  {
+    "task_id": "TASK-DATA-002",
+    "department": "Data Analytics",
+    "task_description": "Compute annual employee turnover rate by department to isolate departments exceeding 15% attrition threshold.",
+    "input_parameters": {
+      "reporting_year": 2026,
+      "attrition_threshold_percent": 15.0
+    },
+    "expected_output": {
+      "flagged_departments": [
+        "Customer Support"
+      ],
+      "customer_support_turnover_rate": 18.2,
+      "company_average_turnover": 8.7
+    },
+    "expected_outcome": "Departmental turnover metric identifies Customer Support as only department needing retention intervention.",
+    "verification_criteria": {
+      "metric": "turnover_rate",
+      "flagged_department": "Customer Support"
+    },
+    "difficulty_level": "Hard"
+  },
+  {
+    "task_id": "TASK-SUPP-001",
+    "department": "Customer Support",
+    "task_description": "Ingest incoming customer ticket TKT-901, categorize issue domain, and compute SLA response window.",
+    "input_parameters": {
+      "ticket_id": "TKT-901",
+      "customer_tier": "Enterprise Gold",
+      "issue_type": "Payment Gateway Timeout"
+    },
+    "expected_output": {
+      "ticket_id": "TKT-901",
+      "priority": "High",
+      "response_sla_hours": 2,
+      "assigned_queue": "Billing & Payments"
+    },
+    "expected_outcome": "Enterprise Gold customer experiencing payment disruption classified as High Priority with 2-hour SLA.",
+    "verification_criteria": {
+      "table": "support_tickets",
+      "match_fields": {
+        "ticket_id": "TKT-901",
+        "priority": "High"
+      }
+    },
+    "difficulty_level": "Easy"
+  },
+  {
+    "task_id": "TASK-SUPP-002",
+    "department": "Customer Support",
+    "task_description": "Verify customer support ticket resolution state and confirm customer satisfaction (CSAT) rating submission.",
+    "input_parameters": {
+      "ticket_id": "TKT-895"
+    },
+    "expected_output": {
+      "ticket_id": "TKT-895",
+      "status": "Resolved",
+      "resolution_time_hours": 1.4,
+      "sla_met": true,
+      "csat_score": 5
+    },
+    "expected_outcome": "Resolved ticket inspected; verification confirms resolution SLA was met and CSAT score is 5/5.",
+    "verification_criteria": {
+      "table": "support_tickets",
+      "match_fields": {
+        "ticket_id": "TKT-895",
+        "status": "Resolved",
+        "sla_met": 1
+      }
+    },
+    "difficulty_level": "Medium"
+  }
+]
