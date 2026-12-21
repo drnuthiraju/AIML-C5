@@ -1,0 +1,115 @@
+[
+  {
+    "task_id": "TASK-HR-003",
+    "department": "Human Resources",
+    "task_description": "Process internal department transfer request for employee EMP-003 from Quality Assurance to Engineering.",
+    "input_parameters": {
+      "employee_id": "EMP-003",
+      "new_department": "Engineering",
+      "new_role": "Software Development Engineer in Test"
+    },
+    "expected_output": {
+      "employee_id": "EMP-003",
+      "previous_department": "Quality Assurance",
+      "updated_department": "Engineering",
+      "transfer_status": "Completed"
+    },
+    "expected_outcome": "Employee department record updated in database and transfer audit trail logged.",
+    "verification_criteria": {
+      "table": "employees",
+      "target_field": "department",
+      "expected_value": "Engineering"
+    },
+    "difficulty_level": "Medium"
+  },
+  {
+    "task_id": "TASK-FIN-003",
+    "department": "Finance",
+    "task_description": "Detect anomalous high-value reimbursement submissions exceeding departmental monthly threshold ($5,000).",
+    "input_parameters": {
+      "threshold_amount": 5000,
+      "timeframe": "Last 30 Days"
+    },
+    "expected_output": {
+      "flagged_claims_count": 1,
+      "flagged_claim_ids": [
+        "REIMB-104"
+      ],
+      "action_required": "Manager Escalation"
+    },
+    "expected_outcome": "Single anomalous reimbursement of $6,200 correctly flagged for secondary managerial approval.",
+    "verification_criteria": {
+      "table": "reimbursements",
+      "filter": "amount > 5000",
+      "expected_count": 1
+    },
+    "difficulty_level": "Hard"
+  },
+  {
+    "task_id": "TASK-ENG-002",
+    "department": "Software Engineering",
+    "task_description": "Validate git commit message format compliance against Conventional Commits specification (v1.0.0).",
+    "input_parameters": {
+      "commit_message": "feat(auth): implement OAuth2 token refresh endpoint and revoke handler"
+    },
+    "expected_output": {
+      "is_valid": true,
+      "commit_type": "feat",
+      "scope": "auth",
+      "breaking_change": false
+    },
+    "expected_outcome": "Commit message parsed and validated successfully matching required regex pattern.",
+    "verification_criteria": {
+      "regex_validation": "^(feat|fix|docs|style|refactor|test|chore)(\\(.+\\))?: .{1,80}$",
+      "expected_result": true
+    },
+    "difficulty_level": "Easy"
+  },
+  {
+    "task_id": "TASK-MAIL-002",
+    "department": "Email Communication",
+    "task_description": "Generate emergency incident post-mortem executive briefing email following service degradation incident.",
+    "input_parameters": {
+      "incident_id": "INC-8821",
+      "outage_duration_mins": 34,
+      "root_cause": "Network switch firmware deadlock",
+      "corrective_actions_count": 3
+    },
+    "expected_output": {
+      "subject": "Post-Mortem Briefing: Resolution of Incident INC-8821",
+      "outage_duration": "34 minutes",
+      "sla_breach": false,
+      "status": "Ready for Dispatch"
+    },
+    "expected_outcome": "Standardized incident retrospective dispatched to all department heads with root cause and action items.",
+    "verification_criteria": {
+      "table": "email_drafts",
+      "match_fields": {
+        "related_incident": "INC-8821"
+      }
+    },
+    "difficulty_level": "Medium"
+  },
+  {
+    "task_id": "TASK-DATA-003",
+    "department": "Data Analytics",
+    "task_description": "Generate low-inventory safety stock warning list for enterprise hardware warehouse.",
+    "input_parameters": {
+      "buffer_threshold_units": 15
+    },
+    "expected_output": {
+      "critical_items_count": 2,
+      "critical_skus": [
+        "SKU-LAPTOP-M2",
+        "SKU-MONITOR-4K"
+      ]
+    },
+    "expected_outcome": "Warehouse stock inventory scanned and items with quantity <= 15 identified for procurement reorder.",
+    "verification_criteria": {
+      "table": "inventory",
+      "condition": "stock <= 15",
+      "expected_sku_count": 2
+    },
+    "difficulty_level": "Easy"
+  }
+]
